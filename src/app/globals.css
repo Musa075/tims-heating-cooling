@@ -2,25 +2,62 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0B0F19;
+  --brand-primary: #0B0F19;
+  --brand-cooling: #6366F1;
+  --brand-cooling-hover: #4F46E5;
+  --brand-heating: #F59E0B;
+  --brand-heating-hover: #D97706;
+  --brand-success: #10B981;
+  --brand-muted: #64748B;
+  --brand-light: #F8FAFC;
+  --brand-indigo-tint: #EEF2FF;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  
+  --color-primary-brand: var(--brand-primary);
+  --color-cooling: var(--brand-cooling);
+  --color-cooling-hover: var(--brand-cooling-hover);
+  --color-heating: var(--brand-heating);
+  --color-heating-hover: var(--brand-heating-hover);
+  --color-success-brand: var(--brand-success);
+  --color-muted-brand: var(--brand-muted);
+  --color-light-brand: var(--brand-light);
+  --color-indigo-tint: var(--brand-indigo-tint);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--brand-light);
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Animations helper */
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.95; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s infinite ease-in-out;
 }
